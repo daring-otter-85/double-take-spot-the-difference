@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Double Take! — Spot the Difference</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='35' cy='50' r='26' fill='none' stroke='%238c2f39' stroke-width='9'/%3E%3Ccircle cx='68' cy='50' r='26' fill='none' stroke='%23e0a92e' stroke-width='9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="masthead">
+    <div id="title-block">
+      <h1>Double Take!</h1>
+      <p id="tagline">Two pictures. A handful of sneaky differences. One sharp pair of eyes — yours.</p>
+    </div>
+    <div id="hud">
+      <div class="pill" id="pill-level"><span class="pill-label">Level</span><strong id="hud-level">1 · Harbor at Dawn</strong></div>
+      <div class="pill pill-hero" id="pill-found"><span class="pill-label">Found</span><strong id="hud-found">0 / 7</strong><span id="hud-left">7 left</span></div>
+      <div class="pill" id="pill-score"><span class="pill-label">Score</span><strong id="hud-score">0</strong></div>
+      <div class="pill" id="pill-time"><span class="pill-label">Time</span><strong id="hud-time">2:00</strong>
+        <div id="time-track"><div id="time-fill"></div></div>
+      </div>
+    </div>
+  </header>
+
+  <nav id="level-bar" aria-label="Choose a level"></nav>
+
+  <main id="stage">
+    <figure class="panel" id="panel-left">
+      <figcaption>Original</figcaption>
+      <canvas id="canvas-left" width="640" height="480"></canvas>
+    </figure>
+    <figure class="panel" id="panel-right">
+      <figcaption>Spot the changes</figcaption>
+      <canvas id="canvas-right" width="640" height="480"></canvas>
+    </figure>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <h2 id="overlay-title">Ready?</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-stars"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <section id="controls">
+    <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span></button>
+    <button id="btn-pause" type="button">Pause</button>
+    <button id="btn-restart" type="button">Restart level</button>
+    <button id="btn-sound" type="button">Sound: on</button>
+    <p id="message" role="status">Click a difference in either picture. Wrong clicks cost 5 seconds!</p>
+  </section>
+
+  <section id="checklist-wrap">
+    <h3>Differences to find</h3>
+    <ul id="checklist"></ul>
+  </section>
+
+  <footer>
+    <p>Keys: <kbd>H</kbd> hint · <kbd>P</kbd> pause · <kbd>R</kbd> restart · <kbd>1</kbd>–<kbd>6</kbd> jump to a level.
+    Finds chain into combos; hints cost 150 points. Progress and best scores are saved on this device.</p>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
